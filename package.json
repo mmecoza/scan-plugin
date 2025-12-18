@@ -1,0 +1,19 @@
+{
+  "name": "scan-plug",
+  "version": "0.0.1",
+  "description": "scanner plugin",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmecoza/scan-plug.git"
+  },
+  "author": "Timothy mu",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mmecoza/scan-plug/issues"
+  },
+  "homepage": "https://github.com/mmecoza/scan-plug#readme"
+}

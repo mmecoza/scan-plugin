@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="africa.mugadza.scan" version="0.0.1"
+  xmlns="http://apache.org/cordova/ns/plugins/1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android"><name>ScanPlug</name><js-module
+    name="ScanPlug" src="www/scan-plug.js">
+    <clobbers
+      target="navigator.ReceiptScan" /></js-module>
+  <platform
+    name="ios">
+    <config-file parent="/*" target="config.xml">
+      <feature
+        name="ScanPlug">
+        <param name="ios-package" value="ScanPlug"
+          /></feature>
+    </config-file>
+    <source-file src="src/ios/scan-plug.swift"/>
+    <source-file src="src/ios/CameraViewController.swift"/>
+  </platform>
+</plugin>
