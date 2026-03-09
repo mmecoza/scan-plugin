@@ -1,19 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
 <plugin id="africa.mugadza.scan" version="0.0.1"
   xmlns="http://apache.org/cordova/ns/plugins/1.0"
-  xmlns:android="http://schemas.android.com/apk/res/android"><name>ScanPlug</name><js-module
-    name="ScanPlug" src="www/scan-plug.js">
-    <clobbers
-      target="navigator.ReceiptScan" /></js-module>
-  <platform
-    name="ios">
+  xmlns:android="http://schemas.android.com/apk/res/android">
+  <name>ScanPlug</name>
+  <js-module name="ScanPlug" src="www/scan-plug.js">
+    <clobbers target="navigator.ReceiptScan" />
+  </js-module>
+  <platform name="ios">
     <config-file parent="/*" target="config.xml">
-      <feature
-        name="ScanPlug">
-        <param name="ios-package" value="ScanPlug"
-          /></feature>
+      <feature name="ScanPlug">
+        <param name="ios-package" value="ScanPlug" />
+      </feature>
+    </config-file>
+    <preference name="CAMERA_USAGE_DESCRIPTION" default="This app needs camera access to scan receipts"/>
+    <config-file target="*-Info.plist" parent="NSCameraUsageDescription">
+        <string>$CAMERA_USAGE_DESCRIPTION</string>
     </config-file>
     <source-file src="src/ios/scan-plug.swift"/>
-    <source-file src="src/ios/CameraViewController.swift"/>
+    <podspec>
+      <config>
+        <source url="https://cdn.cocoapods.org/"/>
+      </config>
+      <pods use-frameworks="true">
+        <pod name="GoogleMLKit/TextRecognition" />
+      </pods>
+    </podspec>
   </platform>
 </plugin>
